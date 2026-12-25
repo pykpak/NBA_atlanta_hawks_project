@@ -94,3 +94,29 @@ def write_answers(rows, seasons, outcomes):
 
     print(result)
 
+def numpy_analysis(rows):
+    """Анализирует данные с помощью NumPy."""
+
+    points = np.array(
+        [float(row["PTS"]) for row in rows]
+    )
+
+    rebounds = np.array(
+        [float(row["REB"]) for row in rows]
+    )
+
+    print("\nАНАЛИЗ NUMPY")
+
+    print("Форма массива:", points.shape)
+    print("Среднее:", points.mean())
+    print("Максимум:", points.max())
+
+    above_average = points[points > points.mean()]
+
+    print("Значений выше среднего:", len(above_average))
+
+    table = np.column_stack((points, rebounds))
+
+    print("Форма таблицы:", table.shape)
+    print("Первые три строки:")
+    print(table[:3, :2])
