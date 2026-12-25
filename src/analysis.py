@@ -166,3 +166,49 @@ def create_charts(rows, seasons, outcomes):
     plt.tight_layout()
     plt.savefig(CHARTS_DIR / "points_by_outcome.png", dpi=160)
     plt.close()
+
+    # 3. Гистограмма
+    points = [float(row["PTS"]) for row in rows]
+
+    plt.figure(figsize=(8, 5))
+    plt.hist(points, bins=15)
+    plt.title("Распределение количества очков")
+    plt.xlabel("Количество очков")
+    plt.ylabel("Количество матчей")
+    plt.tight_layout()
+    plt.savefig(CHARTS_DIR / "points_distribution.png", dpi=160)
+    plt.close()
+
+    # 4. Точечный график
+    assists = [float(row["AST"]) for row in rows]
+
+    plt.figure(figsize=(8, 5))
+    plt.scatter(assists, points)
+    plt.title("Зависимость очков от передач")
+    plt.xlabel("Количество передач")
+    plt.ylabel("Количество очков")
+    plt.grid()
+    plt.tight_layout()
+    plt.savefig(CHARTS_DIR / "points_vs_assists.png", dpi=160)
+    plt.close()
+
+def main():
+    rows = load_data()
+
+    print("Количество прочитанных строк:", len(rows))
+
+    seasons = average_by_group(rows, "SEASON", "PTS")
+    outcomes = average_by_group(rows, "WL", "PTS")
+
+    write_answers(rows, seasons, outcomes)
+
+    numpy_analysis(rows)
+
+    create_charts(rows, seasons, outcomes)
+
+    print("\nАнализ завершен!")
+    print("Результаты находятся в папке results.")
+    print("Графики находятся в папке charts.")
+
+if __name__ == "__main__":
+    main()
