@@ -1,13 +1,10 @@
 from pathlib import Path
 import csv
 
-# Путь к корневой папке проекта
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 
-# Путь к исходному CSV-файлу
 CSV_PATH = PROJECT_DIR / "data" / "source.csv"
 
-# Столбцы, которые обязательно должны присутствовать
 REQUIRED_COLUMNS = [
     "GAME_ID",
     "GAME_DATE",
@@ -54,14 +51,12 @@ def load_data():
 
         for line_number, row in enumerate(reader, start=2):
 
-            # Пропускаем полностью пустые строки
             if not row or all(
                 value is None or value.strip() == ""
                 for value in row.values()
             ):
                 continue
 
-            # Проверяем обязательные значения
             for column in REQUIRED_COLUMNS:
                 value = row.get(column)
 
