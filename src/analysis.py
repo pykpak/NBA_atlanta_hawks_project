@@ -120,3 +120,49 @@ def numpy_analysis(rows):
     print("Форма таблицы:", table.shape)
     print("Первые три строки:")
     print(table[:3, :2])
+
+def create_charts(rows, seasons, outcomes):
+    """Строит четыре графика Matplotlib."""
+
+    CHARTS_DIR.mkdir(exist_ok=True)
+
+    # 1. Линейный график
+    season_data = sorted(seasons.items())
+
+    plt.figure(figsize=(10, 5))
+    plt.plot(
+        [x[0] for x in season_data],
+        [x[1] for x in season_data],
+        marker="o"
+    )
+    plt.title("Среднее количество очков по сезонам")
+    plt.xlabel("Сезон")
+    plt.ylabel("Среднее количество очков")
+    plt.grid()
+    plt.tight_layout()
+    plt.savefig(CHARTS_DIR / "points_by_season.png", dpi=160)
+    plt.close()
+
+    # 2. Столбчатая диаграмма
+    labels = ["Победы", "Поражения"]
+    values = [
+        outcomes[key]
+        for key in ("W", "L")
+        if key in outcomes
+    ]
+
+    labels = [
+        label
+        for label, key in zip(labels, ("W", "L"))
+        if key in outcomes
+    ]
+
+    plt.figure(figsize=(8, 5))
+    plt.bar(labels, values)
+    plt.title("Среднее количество очков по исходам матчей")
+    plt.xlabel("Исход матча")
+    plt.ylabel("Количество очков")
+    plt.ylim(bottom=0)
+    plt.tight_layout()
+    plt.savefig(CHARTS_DIR / "points_by_outcome.png", dpi=160)
+    plt.close()
