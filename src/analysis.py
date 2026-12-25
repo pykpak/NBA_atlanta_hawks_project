@@ -23,3 +23,74 @@ def average_by_group(rows, category, column):
         key: sum(values) / len(values)
         for key, values in groups.items()
     }
+
+def write_answers(rows, seasons, outcomes):
+    """Сохраняет результаты анализа в answers.txt."""
+
+    points = [float(row["PTS"]) for row in rows]
+
+    wins = sum(row["WL"] == "W" for row in rows)
+
+    lines = [
+        "АНАЛИЗ СТАТИСТИКИ ATLANTA HAWKS",
+        "=" * 40,
+        f"Строк в файле: {len(rows)}",
+        f"Общая сумма очков: {sum(points):.0f}",
+        f"Среднее количество очков: {np.mean(points):.2f}",
+        f"Категория с максимальным средним количеством очков: "
+        f"{max(outcomes, key=outcomes.get)}",
+        "",
+        "СРЕДНЕЕ КОЛИЧЕСТВО ОЧКОВ ПО СЕЗОНАМ"
+    ]
+
+    for season, average in sorted(seasons.items()):
+        lines.append(f"{season}: {average:.2f}")
+
+    lines.extend(["", "СРАВНЕНИЕ ПОБЕД И ПОРАЖЕНИЙ"])
+
+    for result in ("W", "L"):
+        group = [row for row in rows if row["WL"] == result]
+
+        if not group:
+            continue
+
+        name = "Победы" if result == "W" else "Поражения"
+
+        lines.append(f"{name} ({len(group)} матчей):")
+
+        for column, title in [
+            ("PTS", "Очки"),
+            ("REB", "Подборы"),
+            ("AST", "Передачи")
+        ]:
+            average = sum(
+                float(row[column]) for row in group
+            ) / len(group)
+
+            lines.append(f"  Среднее количество {title.lower()}: {average:.2f}")
+
+    lines.append(f"Доля побед: {wins / len(rows) * 100:.2f}%")
+
+    three_points = [
+        float(row["FG3M"]) * 3 for row in rows
+    ]
+
+    lines.extend([
+        "",
+        "ДОПОЛНИТЕЛЬНЫЙ ПОКАЗАТЕЛЬ",
+        f"Всего очков за трехочковые: {sum(three_points):.0f}",
+        f"Среднее количество очков за трехочковые: "
+        f"{np.mean(three_points):.2f}"
+    ])
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+
+    result = "\n".join(lines)
+
+    (RESULTS_DIR / "answers.txt").write_text(
+        result,
+        encoding="utf-8"
+    )
+
+    print(result)
+
