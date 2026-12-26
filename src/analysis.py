@@ -1,12 +1,10 @@
-from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
 from load_data import load_data
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
-RESULTS_DIR = PROJECT_DIR / "results"
-CHARTS_DIR = PROJECT_DIR / "charts"
+RESULTS_DIR = "results"
+CHARTS_DIR = "charts"
 
 def average_by_group(rows, category, column):
     """Считает среднее значение по категориям."""
@@ -83,14 +81,10 @@ def write_answers(rows, seasons, outcomes):
         f"{np.mean(three_points):.2f}"
     ])
 
-    RESULTS_DIR.mkdir(exist_ok=True)
-
     result = "\n".join(lines)
 
-    (RESULTS_DIR / "answers.txt").write_text(
-        result,
-        encoding="utf-8"
-    )
+    with open("NBA_atlanta_hawks_project/results/answers.txt", "w", encoding="utf-8") as file:
+        file.write(result)
 
     print(result)
 
@@ -124,8 +118,6 @@ def numpy_analysis(rows):
 def create_charts(rows, seasons, outcomes):
     """Строит четыре графика Matplotlib."""
 
-    CHARTS_DIR.mkdir(exist_ok=True)
-
     # 1. Линейный график
     season_data = sorted(seasons.items())
 
@@ -140,7 +132,7 @@ def create_charts(rows, seasons, outcomes):
     plt.ylabel("Среднее количество очков")
     plt.grid()
     plt.tight_layout()
-    plt.savefig(CHARTS_DIR / "points_by_season.png", dpi=160)
+    plt.savefig("NBA_atlanta_hawks_project/charts/points_by_season.png", dpi=160)
     plt.close()
 
     # 2. Столбчатая диаграмма
@@ -164,7 +156,7 @@ def create_charts(rows, seasons, outcomes):
     plt.ylabel("Количество очков")
     plt.ylim(bottom=0)
     plt.tight_layout()
-    plt.savefig(CHARTS_DIR / "points_by_outcome.png", dpi=160)
+    plt.savefig("NBA_atlanta_hawks_project/charts/points_by_outcome.png", dpi=160)
     plt.close()
 
     # 3. Гистограмма
@@ -176,7 +168,7 @@ def create_charts(rows, seasons, outcomes):
     plt.xlabel("Количество очков")
     plt.ylabel("Количество матчей")
     plt.tight_layout()
-    plt.savefig(CHARTS_DIR / "points_distribution.png", dpi=160)
+    plt.savefig("NBA_atlanta_hawks_project/charts/points_distribution.png", dpi=160)
     plt.close()
 
     # 4. Точечный график
@@ -189,7 +181,7 @@ def create_charts(rows, seasons, outcomes):
     plt.ylabel("Количество очков")
     plt.grid()
     plt.tight_layout()
-    plt.savefig(CHARTS_DIR / "points_vs_assists.png", dpi=160)
+    plt.savefig("NBA_atlanta_hawks_project/charts/points_vs_assists.png", dpi=160)
     plt.close()
 
 def main():
