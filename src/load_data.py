@@ -1,74 +1,19 @@
-from pathlib import Path
 import csv
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
-
-CSV_PATH = PROJECT_DIR / "data" / "source.csv"
-
-REQUIRED_COLUMNS = [
-    "GAME_ID",
-    "GAME_DATE",
-    "WL",
-    "PTS",
-    "REB",
-    "AST",
-    "FG3M",
-    "SEASON"
-]
-
 def load_data():
-    """Читает CSV-файл и возвращает список словарей."""
-
-    if not CSV_PATH.exists():
-        raise FileNotFoundError(
-            f"Файл не найден: {CSV_PATH}"
-        )
-
     rows = []
 
-    with open(
-        CSV_PATH,
-        "r",
-        encoding="utf-8-sig",
-        newline=""
-    ) as file:
-
+    with open("NBA_atlanta_hawks_project/data/source.csv", "r", encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
 
-        if reader.fieldnames is None:
-            raise ValueError("CSV-файл пустой или не содержит заголовков.")
-
-        missing_columns = [
-            column
-            for column in REQUIRED_COLUMNS
-            if column not in reader.fieldnames
-        ]
-
-        if missing_columns:
-            raise ValueError(
-                f"В CSV отсутствуют столбцы: {missing_columns}"
-            )
-
-        for line_number, row in enumerate(reader, start=2):
-
-            if not row or all(
-                value is None or value.strip() == ""
-                for value in row.values()
-            ):
-                continue
-
-            for column in REQUIRED_COLUMNS:
-                value = row.get(column)
-
-                if value is None or value.strip() == "":
-                    raise ValueError(
-                        f"Пустое значение в строке {line_number}, "
-                        f"столбец {column}"
-                    )
-
+        for row in reader:
             rows.append(row)
 
-    if not rows:
-        raise ValueError("В CSV-файле нет записей.")
-
     return rows
+
+if __name__ == "__main__":
+    rows = load_data()
+
+    print("Строк данных:", len(rows))
+    print("Столбцы:", list(rows[0].keys()))
+    print("Первая запись:", rows[0])
