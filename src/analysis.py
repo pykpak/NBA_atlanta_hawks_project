@@ -3,9 +3,6 @@ import matplotlib.pyplot as plt
 
 from load_data import load_data
 
-RESULTS_DIR = "results"
-CHARTS_DIR = "charts"
-
 def average_by_group(rows, category, column):
     """Считает среднее значение по категориям."""
 
@@ -101,7 +98,7 @@ def numpy_analysis(rows):
 
     print("\nАНАЛИЗ NUMPY")
 
-    print("Форма массива:", points.shape)
+    print("Форма массива:", points.shape) # размер массива
     print("Среднее:", points.mean())
     print("Максимум:", points.max())
 
@@ -123,15 +120,15 @@ def create_charts(rows, seasons, outcomes):
 
     plt.figure(figsize=(10, 5))
     plt.plot(
-        [x[0] for x in season_data],
-        [x[1] for x in season_data],
+        [x[0] for x in season_data], # название сезонов
+        [x[1] for x in season_data], # среднее количество очков
         marker="o"
     )
     plt.title("Среднее количество очков по сезонам")
     plt.xlabel("Сезон")
     plt.ylabel("Среднее количество очков")
     plt.grid()
-    plt.tight_layout()
+    plt.tight_layout() # автоматически регулирует раположени элементов
     plt.savefig("NBA_atlanta_hawks_project/charts/points_by_season.png", dpi=160)
     plt.close()
 
@@ -199,8 +196,6 @@ def main():
     create_charts(rows, seasons, outcomes)
 
     print("\nАнализ завершен!")
-    print("Результаты находятся в папке results.")
-    print("Графики находятся в папке charts.")
 
 if __name__ == "__main__":
     main()
